@@ -1,0 +1,777 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Dq}{D_q}
+
+\title[Two Ramanujan-type series of Sun]{Two Ramanujan-type series of Sun\\ and a level-26 generating function}
+
+\author{Sumit Kumar Jha}
+\address{Greater Noida, Uttar Pradesh, India}
+\email{sumitkumarjha75@gmail.com}
+
+\subjclass[2020]{Primary 11F11; Secondary 11B65, 33C20}
+\keywords{Ramanujan-type series for $1/\pi$, binomial sums, constant terms,
+modular forms, algebraic certificates}
+
+\begin{document}
+
+\begin{abstract}
+For an integer $n\ge 0$ let
+$S_n(x)=\sum_{i,j=0}^{n}\binom{n}{i}^2\binom{n}{j}^2\binom{i+j}{i}x^{i+j}$.
+We prove the two evaluations
+\[
+\sum_{n=0}^{\infty}(7n+1)\frac{S_n(1/11)}{9^n}=\frac{5445}{104\sqrt{39}\,\pi},
+\qquad
+\sum_{n=0}^{\infty}(1365n+181)\frac{S_n(1/18)}{16^n}=\frac{1377}{\sqrt{2}\,\pi},
+\]
+which were conjectured by Zhi-Wei Sun. The key observation is that both
+series live on the curve $x=t/(1+2t)$, $z=t$ in the two-variable generating
+function $\sum_n S_n(x)z^n$. Along this curve the generating function is
+$(1+2t)$ times a weight-two modular form of level $26$, written in terms of a
+level-$26$ modular function $t=X(\tau)$. The weighted sum
+$\sum_n nS_n(x)z^n$ is a simple combination of the same function and its
+derivative. Both facts are proved by explicit algebraic certificates that can
+be checked by exact arithmetic. The values $t=1/9$ and $t=1/16$ are
+attained at the points $\tau=i\sqrt{3/26}$ and $\tau=i\sqrt{5/26}$, which we
+locate with explicit modular equations of degrees $3$ and $5$. The constants
+then follow from the transformation of the modular form under
+$\tau\mapsto-1/(26\tau)$. All certificates are listed in the appendices, and
+a dependency-free verifier is publicly available.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+For integers $n$ and $i$ we write $\binom{n}{i}=n!/(i!\,(n-i)!)$ when
+$0\le i\le n$ and $\binom{n}{i}=0$ otherwise. For each integer $n\ge0$ define
+the polynomial
+\begin{equation}\label{eq:Sn}
+S_n(x)=\sum_{i=0}^{n}\sum_{j=0}^{n}\binom{n}{i}^2\binom{n}{j}^2\binom{i+j}{i}x^{i+j}\in\Z[x].
+\end{equation}
+These are the polynomials $S_n^{(2)}(x)$ of Sun~\cite{Sun}. Their first
+values are $S_0=1$, $S_1=1+4x+2x^2$. Sun found numerically, and stated as
+Conjecture~1.2 (equations (1.14) and (1.15)) of~\cite{Sun}, the following two
+series for $1/\pi$. We prove them.
+
+\begin{theorem}\label{thm:main}
+The following identities hold:
+\begin{align}
+\sum_{n=0}^{\infty}(7n+1)\frac{S_n(1/11)}{9^n}&=\frac{5445}{104\sqrt{39}\,\pi},\label{eq:main1}\\
+\sum_{n=0}^{\infty}(1365n+181)\frac{S_n(1/18)}{16^n}&=\frac{1377}{\sqrt{2}\,\pi}.\label{eq:main2}
+\end{align}
+\end{theorem}
+
+\subsection{Strategy}
+Both series are values of the two-variable generating function
+\begin{equation}\label{eq:F}
+F(x,z)=\sum_{n=0}^{\infty}S_n(x)z^n
+\end{equation}
+and of its weighted version $z\,\partial F/\partial z=\sum_n nS_n(x)z^n$.
+In \eqref{eq:main1} we have $(x,z)=(1/11,1/9)$, and in \eqref{eq:main2} we
+have $(x,z)=(1/18,1/16)$. In both cases $x=z/(1+2z)$. We therefore restrict
+to the curve
+\[
+x=\frac{t}{1+2t},\qquad z=t,
+\]
+and introduce the two one-variable functions
+\begin{equation}\label{eq:GH}
+G(t)=F\Bigl(\frac{t}{1+2t},\,t\Bigr)=\sum_{n\ge0}S_n\Bigl(\frac{t}{1+2t}\Bigr)t^n,
+\qquad
+H(t)=\sum_{n\ge0}n\,S_n\Bigl(\frac{t}{1+2t}\Bigr)t^n.
+\end{equation}
+Thus $H$ is $z\,\partial F/\partial z$ evaluated on the curve; the
+derivative is taken before the substitution. Throughout,
+\[
+\theta=t\frac{d}{dt}
+\]
+denotes the Euler operator in $t$. The proof has three steps.
+
+\begin{enumerate}
+\item \emph{A differential equation for $G$} (Sections~\ref{sec:ct}
+and~\ref{sec:cert}). We write $G(t)=(1+2t)Z(t)$ and prove that the power
+series $Z(t)=1-t+5t^2-3t^3+43t^4+\cdots$ satisfies a third-order linear
+differential equation $LZ=0$, given in \eqref{eq:L}.
+\item \emph{An expression for $H$} (Section~\ref{sec:cert}). We prove
+\begin{equation}\label{eq:HG}
+2(1+t+t^2)\,H=t\,G+(1+t)(1+2t)\,\theta G.
+\end{equation}
+Consequently each series in Theorem~\ref{thm:main} is a fixed linear
+combination of $Z(t_0)$ and $\theta Z(t_0)$, where $t_0=1/9$ or $t_0=1/16$.
+\item \emph{Modular evaluation} (Section~\ref{sec:modular}). The equation
+$LZ=0$ is satisfied by a level-$26$ modular form written as a function of a
+level-$26$ modular function $X$. We locate the points where $X$ equals $1/9$
+and $1/16$ and compute the needed combinations of $Z$ and $\theta Z$ there.
+\end{enumerate}
+
+Steps~1 and~2 are proved by \emph{algebraic certificates}. These are explicit
+polynomials, listed in Appendix~\ref{app:data}, that reduce each differential
+identity to an identity between polynomials, which can then be checked
+coefficient by coefficient. For Step~3 we use the modular parametrisation of
+Campbell, Cooper and Ye~\cite[level 26]{CCY}, whose tables also contain the
+two special values. The new ingredient here is the link between Sun's
+polynomials~\eqref{eq:Sn} and that modular parametrisation. For completeness
+we also give a self-contained derivation of the special values from two
+explicit modular equations.
+
+\subsection{Conventions}
+All square roots of positive real numbers are positive. A \emph{Laurent
+polynomial} in variables $u_1,\dots,u_k$ is a finite linear combination of
+monomials $u_1^{a_1}\cdots u_k^{a_k}$ with $a_1,\dots,a_k\in\Z$. Formal power
+series in $t$ whose coefficients are Laurent polynomials in $u,v$ form the
+ring
+\[
+R=\Q[u^{\pm1},v^{\pm1}][[t]].
+\]
+For $f\in R$, the \emph{constant term} $\CT_{u,v}f\in\Q[[t]]$ is obtained by
+keeping, in every coefficient of $f$, only the monomial $u^0v^0$. We use the
+same notation for one variable, for example $\CT_w$. If $D\in R$ has
+constant term $1$ in $t$, the power $D^{\alpha}$ ($\alpha\in\Q$) is defined
+by the binomial series $\sum_k\binom{\alpha}{k}(D-1)^k$. The operators
+$\delta_u=u\,\partial/\partial u$ and $\delta_v=v\,\partial/\partial v$ act on
+$R$, and $\theta$ acts on $R$ with $u,v$ held fixed.
+
+\section{Constant-term representations}\label{sec:ct}
+
+We first check that all the series converge at the points we need.
+
+\begin{lemma}\label{lem:conv}
+The series defining $G$ and $H$ converge absolutely for $|t|<1/8+\varepsilon$
+for some $\varepsilon>0$, and define holomorphic functions there. In
+particular, both converge at $t=1/9$ and $t=1/16$, and every manipulation of
+these power series below (substitution, differentiation term by term) is
+valid at those points.
+\end{lemma}
+
+\begin{proof}
+All coefficients of $S_n$ are nonnegative, so $|S_n(x)|\le S_n(|x|)$. For
+real $x\ge0$ we use $\binom{i+j}{i}\le2^{i+j}$ and the Cauchy--Schwarz bound
+\[
+\sum_{i=0}^{n}\binom{n}{i}^2(2x)^i\le\Bigl(\sum_{i=0}^{n}\binom{n}{i}(\sqrt{2x})^i\Bigr)^2=(1+\sqrt{2x})^{2n},
+\]
+which give
+\begin{equation}\label{eq:Snbound}
+S_n(x)\le\Bigl(\sum_{i=0}^{n}\binom{n}{i}^2(2x)^i\Bigr)^2\le(1+\sqrt{2x})^{4n}.
+\end{equation}
+For $|x|\le1/6$ and $|z|\le1/8$, the terms of $F(x,z)$ are therefore bounded
+by $\rho^n$, where
+\[
+\rho=\frac18\Bigl(1+\frac{1}{\sqrt3}\Bigr)^4<\frac18\Bigl(\frac85\Bigr)^4=\frac{512}{625}<1,
+\]
+because $1/\sqrt3<3/5$. Since the inequality $\rho<1$ is strict, it persists
+on a slightly larger bidisk. On that bidisk $F$ is a uniformly convergent
+series of polynomials, so it is holomorphic, and it may be differentiated
+term by term. If $|t|\le1/8$ then $|t/(1+2t)|\le(1/8)/(1-1/4)=1/6$, so the
+substitution $x=t/(1+2t)$, $z=t$ stays in this region. This proves the claims
+for $G$ and $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:CT}
+As formal power series in $z$,
+\begin{equation}\label{eq:FCT}
+F(x,z)=\CT_{u,v}\Bigl[\bigl(1-z(1+u)(1+v)(1+\tfrac xu+\tfrac xv)\bigr)^2-\frac{4zx^2(1+u)(1+v)}{uv}\Bigr]^{-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show that
+\begin{equation}\label{eq:F3}
+F(x,z)=\CT_{u,v,w}\frac{1}{1-z(1+u)(1+v)\bigl(1+\frac{x(1+w)}{u}\bigr)\bigl(1+\frac{x(1+w^{-1})}{v}\bigr)}.
+\end{equation}
+Expanding the right side as a geometric series in $z$, the coefficient of
+$z^n$ is the constant term of a product of $n$-th powers. By the binomial
+theorem,
+\[
+\CT_u(1+u)^n\Bigl(1+\frac{x(1+w)}{u}\Bigr)^n=\sum_{i}\binom{n}{i}^2x^i(1+w)^i,
+\]
+and similarly in $v$ with $(1+w^{-1})^j$ in place of $(1+w)^i$. Finally
+$(1+w)^i(1+w^{-1})^j=w^{-j}(1+w)^{i+j}$, whose constant term in $w$ is
+$\binom{i+j}{i}$. This proves~\eqref{eq:F3}.
+
+Next we remove the variable $w$. Let $a=1+O(z)$ and $b,c=O(z)$ be power
+series in $z$, where $O(z)$ means that the constant term in $z$ vanishes.
+Expanding in powers of $(bw+cw^{-1})/a$, only even powers contribute to the
+constant term, and
+\begin{equation}\label{eq:CTw}
+\CT_w\frac{1}{a-bw-cw^{-1}}=\frac1a\sum_{j\ge0}\binom{2j}{j}\frac{(bc)^j}{a^{2j}}=(a^2-4bc)^{-1/2},
+\end{equation}
+by the binomial series $\sum_j\binom{2j}{j}y^j=(1-4y)^{-1/2}$. Write
+$A=(1+u)(1+v)$, $E=1+x/u+x/v$ and $J=x^2/(uv)$. Collecting powers of $w$ in
+the denominator of~\eqref{eq:F3} puts it in the form $a-bw-cw^{-1}$ with
+\[
+a=1-zA(E+2J),\qquad b=zA\frac xu\Bigl(1+\frac xv\Bigr),\qquad c=zA\frac xv\Bigl(1+\frac xu\Bigr).
+\]
+Since $(1+x/u)(1+x/v)=E+J$, we get $4bc=4z^2A^2J(E+J)$, and a short expansion gives
+\[
+a^2-4bc=(1-zAE)^2-4zAJ.
+\]
+This is the expression in brackets in~\eqref{eq:FCT}.
+\end{proof}
+
+We now restrict to the curve $x=t/(1+2t)$, $z=t$. Define the following
+elements of $R$:
+\begin{equation}\label{eq:defs}
+\begin{gathered}
+r=1+2t,\qquad A=(1+u)(1+v),\qquad B=A\Bigl(r+\frac tu+\frac tv\Bigr),\qquad Q=r-tB,\\
+D=Q^2-\frac{4t^3A}{uv},\qquad Z(t)=\CT_{u,v}D^{-1/2}.
+\end{gathered}
+\end{equation}
+The coefficient of $t^0$ in $D$ is $1$, so $D^{-1/2}\in R$ and $Z(t)\in\Q[[t]]$
+with $Z(0)=1$.
+
+\begin{lemma}\label{lem:GHCT}
+As power series in $t$,
+\begin{equation}\label{eq:GrZ}
+G=r\,Z,\qquad
+H=t\,r\,\CT_{u,v}\Bigl[\Bigl(BQ+\frac{2t^2A}{uv}\Bigr)D^{-3/2}\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $P(x,z)$ for the expression in brackets in~\eqref{eq:FCT}. With
+$x=t/r$ and $z=t$ we have $1-zAE=Q/r$ and $4zx^2A/(uv)=4t^3A/(r^2uv)$, so
+$P=D/r^2$ and $P^{-1/2}=rD^{-1/2}$. This gives $G=rZ$. Next,
+$z\,\partial P/\partial z=-2(1-zAE)zAE-4zx^2A/(uv)$. After substitution this
+equals $-2r^{-2}t\,(BQ+2t^2A/(uv))$. Hence
+$z\,\partial P^{-1/2}/\partial z=-\tfrac12P^{-3/2}z\,\partial P/\partial z$
+becomes $tr(BQ+2t^2A/(uv))D^{-3/2}$, and taking constant terms gives the
+formula for $H$. All operations are identities of formal power series, and
+Lemma~\ref{lem:conv} shows they hold for the convergent sums as well.
+\end{proof}
+
+\section{Two certified differential identities}\label{sec:cert}
+
+Let
+\begin{equation}\label{eq:gh}
+g(t)=(1+4t)(1-2t-15t^2-16t^3),\qquad h(t)=-t(1+2t)(2-35t-126t^2),
+\end{equation}
+and consider the third-order differential operator
+\begin{equation}\label{eq:L}
+L=g\,\theta^3+\frac32(\theta g)\,\theta^2+\Bigl(\frac12\theta^2g-h\Bigr)\theta-\frac12\theta h.
+\end{equation}
+Here $\theta g$, $\theta^2g$, $\theta h$ are the derivatives of the
+coefficient polynomials, and $L$ acts on a function $f$ by
+$Lf=g\,\theta^3f+\tfrac32(\theta g)\theta^2f+\cdots$.
+
+\subsection*{How the certificates work}
+Each identity below compares a constant term $\CT_{u,v}\Psi$ with $0$. The
+idea is to exhibit $\Psi$ as a sum $\delta_u(\cdot)+\delta_v(\cdot)$ of two
+derivatives. A derivative $\delta_u f$ has no $u^0$ term, because $\delta_u$
+multiplies the coefficient of $u^k$ by $k$. Hence its constant term is zero.
+The quantities inside $\delta_u$ and $\delta_v$ are polynomials times a
+power of $D$, and the polynomials are what we list in
+Appendix~\ref{app:data}. After clearing powers of $D$, the claim becomes an
+equality between two explicit Laurent polynomials in $u,v$ with polynomial
+coefficients in $t$. This equality can be checked exactly, monomial by
+monomial.
+
+\begin{lemma}\label{lem:ODE}
+The series $Z$ of~\eqref{eq:defs} satisfies $LZ=0$ and $Z(0)=1$. These two
+conditions determine $Z$ uniquely in $\Q[[t]]$.
+\end{lemma}
+
+\begin{proof}
+Put $\varphi=D^{-1/2}$. Repeated use of the product rule gives
+$\theta^j\varphi=P_jD^{-j-1/2}$ with $P_0=1$ and
+\[
+P_{j+1}=D\,\theta P_j-\Bigl(j+\frac12\Bigr)(\theta D)P_j.
+\]
+Each $P_j$ is a Laurent polynomial in $u,v$ with coefficients in $\Q[t]$.
+Hence
+\[
+N_0:=8D^{7/2}L\varphi=8\Bigl(gP_3+\tfrac32(\theta g)P_2D+\bigl(\tfrac12\theta^2g-h\bigr)P_1D^2-\tfrac12(\theta h)D^3\Bigr)
+\]
+is a Laurent polynomial as well. Let $a_0(t,u,v)$ be the Laurent polynomial
+specified by the list \texttt{ODE\_DATA} in Appendix~\ref{app:data}, put
+$b_0(t,u,v)=a_0(t,v,u)$ and $c_0=60t(1+2t)^8$. The certificate identity is
+\begin{equation}\label{eq:cert0}
+c_0N_0=2D(\delta_ua_0+\delta_vb_0)-5(a_0\,\delta_uD+b_0\,\delta_vD).
+\end{equation}
+This is an identity in $\Q[t,u^{\pm1},v^{\pm1}]$ and is checked exactly (see
+Appendix~\ref{app:verify}). Since
+$\delta_u(a_0D^{-5/2})=(\delta_ua_0)D^{-5/2}-\tfrac52a_0(\delta_uD)D^{-7/2}$,
+dividing~\eqref{eq:cert0} by $2D^{7/2}$ gives
+\[
+4c_0\,L\varphi=\delta_u\bigl(a_0D^{-5/2}\bigr)+\delta_v\bigl(b_0D^{-5/2}\bigr).
+\]
+The right side has zero constant term. The operator $\theta$ commutes with
+$\CT_{u,v}$, so $4c_0\,LZ=0$. Since $c_0\ne0$ and $\Q[[t]]$ has no zero
+divisors, $LZ=0$. Also $Z(0)=1$ because $D=1$ at $t=0$.
+
+For uniqueness write $g=\sum_{j=0}^4g_jt^j$ (so $g_0=1$),
+$h=\sum_{j=1}^4h_jt^j$ and $Z=\sum_{n\ge0}z_nt^n$. Since $\theta t^k=kt^k$, a
+direct computation shows that the coefficient of $t^n$ in $LZ$ is
+$\sum_{j}\bigl(n(n-j)g_j-h_j\bigr)(n-j/2)z_{n-j}$. Setting it to zero gives, for $n\ge1$,
+\begin{equation}\label{eq:rec}
+n^3z_n=\sum_{j=1}^{\min(4,n)}\Bigl(n-\frac j2\Bigr)\bigl(h_j-n(n-j)g_j\bigr)z_{n-j}.
+\end{equation}
+Since $n^3\ne0$, the value $z_0=1$ determines every $z_n$.
+\end{proof}
+
+\begin{lemma}\label{lem:H}
+The functions $G$ and $H$ satisfy~\eqref{eq:HG}.
+\end{lemma}
+
+\begin{proof}
+Let $V=1+t+t^2$ and define
+\begin{equation}\label{eq:M}
+M=2V\Bigl(BQ+\frac{2t^2A}{uv}\Bigr)-(3+2t)D+\frac{(1+t)r}{2}\,\frac{\partial D}{\partial t},
+\qquad K(t)=\CT_{u,v}\bigl(MD^{-3/2}\bigr).
+\end{equation}
+By Lemma~\ref{lem:GHCT}, $\theta G=\theta(rZ)=2tZ+r\,\theta Z$ and
+$\theta Z=-\tfrac12\CT_{u,v}\bigl((\theta D)D^{-3/2}\bigr)$, with
+$\theta D=t\,\partial D/\partial t$. Writing $Z=\CT_{u,v}(D\cdot D^{-3/2})$
+and collecting terms then gives
+\begin{equation}\label{eq:HK}
+2VH-tG-(1+t)r\,\theta G=t\,r\,K.
+\end{equation}
+It remains to show that $K=0$, and a second certificate does this. The
+polynomial
+\[
+N_1:=2D^{5/2}\bigl((1+4t)\theta+(1+6t)\bigr)\bigl(MD^{-3/2}\bigr)
+=2(1+4t)D\,\theta M-3(1+4t)M\,\theta D+2(1+6t)MD
+\]
+is a Laurent polynomial in $u,v$ over $\Q[t]$. Let $a_1(t,u,v)$ be given by
+the list \texttt{TRANSVERSE\_DATA} in Appendix~\ref{app:data}, put
+$b_1(t,u,v)=a_1(t,v,u)$ and $c_1=12t^2(1+2t)^4$. The certificate identity is
+\begin{equation}\label{eq:cert1}
+c_1N_1=2D(\delta_ua_1+\delta_vb_1)-3(a_1\,\delta_uD+b_1\,\delta_vD).
+\end{equation}
+As in Lemma~\ref{lem:ODE}, we divide by $2D^{5/2}$, take constant terms and
+cancel $c_1$, which gives
+\begin{equation}\label{eq:Kode}
+\bigl((1+4t)\theta+(1+6t)\bigr)K=0.
+\end{equation}
+Write $K=\sum_{n\ge0}k_nt^n$ and $k_{-1}=0$. Comparing coefficients
+in~\eqref{eq:Kode} gives $(n+1)k_n+(4n+2)k_{n-1}=0$ for $n\ge0$. Hence
+$k_0=0$, and by induction $k_n=0$ for all $n$. So $K=0$,
+and~\eqref{eq:HK} becomes~\eqref{eq:HG}.
+\end{proof}
+
+\begin{remark}
+In terms of Sun's polynomials, Lemmas~\ref{lem:GHCT} and~\ref{lem:ODE} say
+that the power series
+\[
+Z(t)=\frac{1}{1+2t}\sum_{n\ge0}S_n\Bigl(\frac{t}{1+2t}\Bigr)t^n=1-t+5t^2-3t^3+43t^4+19t^5+547t^6+\cdots
+\]
+has integer coefficients (because $(t/(1+2t))^k=t^k(1+2t)^{-k}$ has integer coefficients) and satisfies the order-four
+recurrence~\eqref{eq:rec}. As an independent check (not used in the proofs),
+the verifier compares the coefficients of $G$, $H$ and $Z$ computed directly
+from~\eqref{eq:Sn}, from~\eqref{eq:defs} and from~\eqref{eq:rec}.
+\end{remark}
+
+\section{The modular evaluations}\label{sec:modular}
+
+\subsection{Modular functions of level 26}
+Let $\HH=\{\tau\in\C:\operatorname{Im}\tau>0\}$ be the upper half-plane and
+$q=e^{2\pi i\tau}$. Dedekind's eta function is
+$\eta(\tau)=q^{1/24}\prod_{n\ge1}(1-q^n)$. We write
+$\Dq=q\,d/dq=(2\pi i)^{-1}d/d\tau$. Define
+\begin{equation}\label{eq:wX}
+w(\tau)=\frac{\eta(\tau)^2\eta(26\tau)^2}{\eta(2\tau)^2\eta(13\tau)^2}
+=q\prod_{n\ge1}\Bigl(\frac{1+q^{13n}}{1+q^n}\Bigr)^2,
+\qquad
+X(\tau)=\frac{w(\tau)}{(1-w(\tau))^2}=q+O(q^3),
+\end{equation}
+and
+\begin{equation}\label{eq:Phi}
+\Phi(\tau)=\frac{\eta(\tau)\eta(2\tau)\eta(13\tau)\eta(26\tau)}{X(\tau)^{7/4}}
+=\prod_{n\ge1}(1-q^n)(1-q^{2n})(1-q^{13n})(1-q^{26n})\cdot\Bigl(\frac{X}{q}\Bigr)^{-7/4}.
+\end{equation}
+The second expression in~\eqref{eq:Phi} fixes the branch: $X/q=1+O(q)$ and
+the power is given by the binomial series. Thus $\Phi=1+O(q)$, and $\Phi$ is
+real and positive on the positive imaginary axis. (We use $\Phi$ for the
+function of $\tau$ and keep $Z$ for the power series in $t$.)
+
+Here is the symmetry group we need. The group $\Gamma_0(26)$ consists of the
+integer matrices $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$
+of determinant $1$ with $26\mid c$. Each such matrix acts on $\HH$ by
+$\tau\mapsto(a\tau+b)/(c\tau+d)$. For each divisor $e\in\{2,13,26\}$, the
+\emph{Atkin--Lehner involution} $W_e$ is given by any matrix
+$\bigl(\begin{smallmatrix}ea&b\\26c&ed\end{smallmatrix}\bigr)$ with
+$a,b,c,d\in\Z$ and determinant $e$. Examples are
+$\bigl(\begin{smallmatrix}14&1\\26&2\end{smallmatrix}\bigr)$,
+$\bigl(\begin{smallmatrix}13&6\\26&13\end{smallmatrix}\bigr)$ and
+$\bigl(\begin{smallmatrix}0&-1\\26&0\end{smallmatrix}\bigr)$, the last of
+which is the \emph{Fricke involution} $\tau\mapsto-1/(26\tau)$. Together with
+$\Gamma_0(26)$ these generate a group $\Gamma=\Gamma_0(26)^+$ containing
+$\Gamma_0(26)$ with index $4$ (matrices are identified with their negatives
+and scalar multiples).
+
+We use the following facts from~\cite[Theorems 2.1--2.3 and Tables 2--4,
+level 26]{CCY}.
+
+\begin{proposition}\label{prop:CCY}
+\begin{enumerate}
+\item The function $X$ is invariant under $\Gamma$. On the compact Riemann
+surface $\Gamma\backslash\HH^*$, it has exactly one pole, which is simple.
+Equivalently, $X$ is a single coordinate (a \emph{Hauptmodul}) on this genus-zero
+curve.
+\item Near $q=0$, the function $\Phi$ satisfies $L\Phi=0$ when regarded as a
+function of $t=X$, and
+\begin{equation}\label{eq:DX}
+\Dq X=X\sqrt{g(X)}\;\Phi,
+\end{equation}
+with the square root equal to $1$ at $q=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+These inputs are easy to check independently. The invariance of $w$ under
+$\Gamma_0(26)$ follows from the standard criteria for eta quotients. The
+involution $W_{26}$ fixes $w$, while $W_2$ and $W_{13}$ send $w$ to $1/w$;
+both of these leave $X=w/(1-w)^2$ unchanged. The verifier checks these
+transformation rules numerically. It also checks exactly, to order
+$q^{60}$, that $\Phi$ agrees with the power series $Z(X)$ and that
+$(\Dq X)^2=X^2g(X)\Phi^2$.
+\end{remark}
+
+Since $X=q+O(q^3)$ has a local inverse at $q=0$, Lemma~\ref{lem:ODE} and
+Proposition~\ref{prop:CCY}(2) give
+\begin{equation}\label{eq:PhiZ}
+\Phi(\tau)=Z\bigl(X(\tau)\bigr)
+\end{equation}
+near the cusp $q=0$, as both sides are solutions of $LZ=0$ equal to $1$ at
+$t=0$.
+
+\subsection{Following the positive imaginary axis}
+Fix $m\in\{3,5\}$. Put
+\[
+\tau_*=i\sqrt{m/26},\qquad q_*=e^{2\pi i\tau_*}=e^{-2\pi\sqrt{m/26}},\qquad \tau_0=\frac{\tau_*}{m}=\frac{i}{\sqrt{26m}}.
+\]
+Numerically $q_*\approx0.118$ for $m=3$ and $q_*\approx0.064$ for $m=5$. In
+particular $q_*<1/7$ in both cases, and $q_*<1/10$ when $m=5$.
+
+\begin{lemma}\label{lem:axis}
+As $q$ increases from $0$ to $q_*$ through real values, $X$ increases from
+$0$. The identity~\eqref{eq:PhiZ} and the
+formula~\eqref{eq:DX}, with the positive square root, hold on the whole
+segment $\tau\in i[\sqrt{m/26},\infty)$, provided $X(\tau_*)\le1/9$.
+\end{lemma}
+
+\begin{proof}
+Taking the logarithmic derivative of the product in~\eqref{eq:wX} gives, for
+$0<q\le q_*$,
+\[
+\begin{aligned}
+\Dq\log w&=1-2\sum_{n\ge1}\frac{nq^n}{1+q^n}+26\sum_{n\ge1}\frac{nq^{13n}}{1+q^{13n}}\\
+&>1-2\sum_{n\ge1}nq^n=1-\frac{2q}{(1-q)^2}\ge1-\frac{2/7}{(6/7)^2}=\frac{11}{18}>0.
+\end{aligned}
+\]
+So $w$ increases with $q$. Also $0<w<q<1$, since every factor of the
+product is less than $1$. The map $w\mapsto w/(1-w)^2$ is increasing on
+$(0,1)$, so $X$ increases from $0$. Write $t_0=X(\tau_*)$. If $t_0\le1/9$,
+then $X$ maps the segment into $[0,1/9]$. This interval lies inside the disk
+$|t|<1/8$ where $Z$ converges (Lemma~\ref{lem:conv}, since $Z=G/(1+2t)$).
+On it, $g>0$, because $1-2t-15t^2-16t^3$ is decreasing and positive at
+$t=1/9$. Both sides of~\eqref{eq:PhiZ} are real-analytic functions of $q$ on
+$[0,q_*]$ that agree near $q=0$, so they agree on the whole interval.
+Likewise $(\Dq X)/(X\Phi)$ is a continuous square root of $g(X)$ that equals
+$1$ at $q=0$, so it is the positive root throughout.
+\end{proof}
+
+\subsection{Modular equations and the special values}
+The symmetric polynomials $f_3(x,y)$ and $f_5(x,y)$ are listed in
+Appendix~\ref{app:polys}. They have degree at most $m+1$ in each variable.
+
+\begin{lemma}\label{lem:modeq}
+For $m=3$ and $m=5$ the identity $f_m\bigl(X(\tau),X(m\tau)\bigr)=0$ holds
+for all $\tau\in\HH$. Moreover
+\begin{equation}\label{eq:values}
+X\bigl(i\sqrt{3/26}\bigr)=\frac19,\qquad X\bigl(i\sqrt{5/26}\bigr)=\frac1{16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $d=m+1$ and $\Delta=\Gamma_0(26m)$. Both $X(\tau)$ and $X(m\tau)$ are
+invariant under $\Delta$. For the second function, note that conjugating
+$\Delta$ by $\operatorname{diag}(m,1)$ gives a subgroup of $\Gamma_0(26)$.
+Because $m$ is a prime not dividing $26$, the index of $\Delta$ in
+$\Gamma_0(26)$ is $m+1=d$, and the same holds for the conjugate subgroup. Hence
+$\Delta$ has index $4d$ in $\Gamma$. By Proposition~\ref{prop:CCY}(1), each of
+the functions $X(\tau)$ and $X(m\tau)$ therefore has exactly $4d$ poles on the
+compact Riemann surface $\Delta\backslash\HH^*$, counted with multiplicity.
+Since $f_m$ has degree at most $d$ in each variable, the function
+$f_m(X(\tau),X(m\tau))$ has at most $8d^2$ poles counted with multiplicity:
+$128$ for $m=3$ and $288$ for $m=5$.
+
+On the other hand, the $q$-expansion~\eqref{eq:wX} of $X$ has integer
+coefficients, and an exact computation (Appendix~\ref{app:verify}) gives
+\begin{equation}\label{eq:O301}
+f_m\bigl(X(q),X(q^m)\bigr)=O(q^{301}).
+\end{equation}
+The cusp $i\infty$ of $\Delta$ has width $1$, so $q$ is a local coordinate
+there, and~\eqref{eq:O301} gives a zero of order at least $301$. A nonzero
+meromorphic function on a compact Riemann surface has as many zeros as poles,
+counted with multiplicity. Since $301>8d^2$, the function vanishes
+identically.
+
+For the special values, the diagonal polynomials factor as
+\begin{align}
+f_3(t,t)&=t^2(t+1)(9t-1)(t^2+t+1)(9t^2+7t+1),\label{eq:diag3}\\
+f_5(t,t)&=t^2(t-1)(2t+1)^2(3t+1)^2(16t-1)(4t^2-7t-1).\label{eq:diag5}
+\end{align}
+Since $-1/(26\tau_0)=\tau_*$ and $X$ is invariant under the Fricke
+involution, $X(\tau_0)=X(\tau_*)$. Substituting $\tau=\tau_0$ in the modular
+equation shows that $X(\tau_*)$ is a root of $f_m(t,t)$. We know
+$X(\tau_*)>0$ from Lemma~\ref{lem:axis}. For $m=3$ the only positive root
+of~\eqref{eq:diag3} is $1/9$: the roots of $9t^2+7t+1$ are negative, and
+$t^2+t+1$ has no real roots. For $m=5$, the bounds $w<q$ and $q_*<1/10$ give
+$0<X(\tau_*)<q_*/(1-q_*)^2<10/81<1$. The only root of~\eqref{eq:diag5} in
+$(0,1)$ is $1/16$, since the roots of $4t^2-7t-1$ are
+$(7\pm\sqrt{65})/8$. This proves~\eqref{eq:values}.
+\end{proof}
+
+In particular $t_0=X(\tau_*)$ equals $1/9$ or $1/16$, both at most $1/9$,
+so Lemma~\ref{lem:axis} applies.
+
+\subsection{The derivative values}
+For a polynomial $f(x,y)$, subscripts denote partial derivatives. For
+$m\in\{3,5\}$ and $t_0=X(\tau_*)$ define
+\begin{equation}\label{eq:lambda}
+\lambda_m=1+\frac{t_0\,g'(t_0)}{2g(t_0)}+t_0\,\frac{(f_m)_{xx}-(f_m)_{xy}}{(f_m)_y}(t_0,t_0).
+\end{equation}
+Exact rational arithmetic gives the following values (all denominators are
+nonzero):
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$m$ & $t_0$ & $g'(t_0)/g(t_0)$ & $\bigl((f_m)_{xx}-(f_m)_{xy}\bigr)/(f_m)_y$ at $(t_0,t_0)$ & $\lambda_m$\\
+\midrule
+$3$ & $1/9$ & $-99/13$ & $-9/13$ & $1/2$\\
+$5$ & $1/16$ & $-9/5$ & $-87/10$ & $2/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We also need $g(1/9)=5408/6561$ and $g(1/16)=65/64$.
+
+\begin{lemma}\label{lem:deriv}
+For $m\in\{3,5\}$,
+\begin{equation}\label{eq:general}
+(\theta+\lambda_m)Z(t_0)=\frac{\sqrt{26/m}}{2\pi\sqrt{g(t_0)}}.
+\end{equation}
+Explicitly,
+\begin{equation}\label{eq:thetaZ}
+\Bigl(\theta+\frac12\Bigr)Z\Bigl(\frac19\Bigr)=\frac{81}{8\sqrt{39}\,\pi},\qquad
+\Bigl(\theta+\frac25\Bigr)Z\Bigl(\frac1{16}\Bigr)=\frac{8}{5\sqrt2\,\pi}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $a=\sqrt{g(t_0)}>0$ and $b=Z(t_0)$. By~\eqref{eq:PhiZ} at $\tau_*$, we
+have $b=\Phi(\tau_*)>0$.
+
+\emph{Step 1: the Fricke transformation of $\Phi$.} From
+$\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ we get
+$\eta(-\delta/(26\tau))=\sqrt{-i\cdot26\tau/\delta}\;\eta(26\tau/\delta)$ for
+$\delta\in\{1,2,13,26\}$. The four square-root factors multiply to $-26\tau^2$.
+Because $X$ is Fricke invariant,
+\begin{equation}\label{eq:Fricke}
+\Phi\Bigl(-\frac1{26\tau}\Bigr)=-26\tau^2\,\Phi(\tau),
+\end{equation}
+for $\tau$ on the positive imaginary axis, where all the quantities involved
+are positive. Since $-26\tau_0^2=1/m$, we get $\Phi(\tau_0)=mb$. Let
+$E(\tau)=\Dq\log\Phi(\tau)$. Applying $\Dq$ to the logarithm
+of~\eqref{eq:Fricke}, and to the identity $X(-1/(26\tau))=X(\tau)$, gives at
+$\tau=\tau_0$ (where $d(-1/(26\tau))/d\tau=-m$):
+\begin{equation}\label{eq:Etau0}
+E(\tau_0)=-mE(\tau_*)-\frac1{\pi i\tau_0},\qquad \Dq X(\tau_0)=-m\,\Dq X(\tau_*).
+\end{equation}
+By~\eqref{eq:DX} and~\eqref{eq:PhiZ} at $\tau_*$, we have $\Dq X(\tau_*)=t_0ab$
+and $E(\tau_*)=t_0aZ'(t_0)$, where $Z'=dZ/dt$. Similarly,
+near $\tau_0$, the identity~\eqref{eq:Fricke} turns~\eqref{eq:DX} into
+$\Dq X=-X\sqrt{g(X)}\,\Phi$, with the positive square root.
+
+\emph{Step 2: the modular equation near $\tau_0$.} Near $\tau_0$ put
+$x=X(\tau)$ and $y=X(m\tau)$. Both are close to $t_0$, and $f_m(x,y)=0$. Since
+$(f_m)_y(t_0,t_0)\ne0$, the implicit function theorem gives a local function
+$y=Y(x)$ with $Y(t_0)=t_0$. Differentiating $f_m(x,Y(x))=0$ twice and using
+the symmetry of $f_m$, we find
+\[
+Y'(t_0)=-1,\qquad Y''(t_0)=-2\,\frac{(f_m)_{xx}-(f_m)_{xy}}{(f_m)_y}(t_0,t_0).
+\]
+Define
+\[
+\mathcal R(x)=\frac{Y}{x}\sqrt{\frac{g(Y)}{g(x)}}\;\frac{1}{Y'(x)},
+\]
+where the square root is $1$ at $x=t_0$. Then $\mathcal R(t_0)=-1$.
+Logarithmic differentiation and the values of $Y'$ and $Y''$ give
+$\mathcal R'(t_0)=2\lambda_m/t_0$, by~\eqref{eq:lambda}.
+
+Now apply $\Dq$ to $y=X(m\tau)$. Since $m\tau$ is near $\tau_*$, \eqref{eq:DX}
+gives $\Dq y=m\,y\sqrt{g(y)}\,\Phi(m\tau)$. On the other hand
+$\Dq y=Y'(x)\Dq x=-Y'(x)\,x\sqrt{g(x)}\,\Phi(\tau)$. Comparing these,
+\[
+\mathcal R\bigl(X(\tau)\bigr)=-\frac{\Phi(\tau)}{m\,\Phi(m\tau)}\qquad\text{near }\tau_0.
+\]
+
+\emph{Step 3: differentiating at $\tau_0$.} Take the logarithmic $\Dq$-derivative
+of the last identity. Then use~\eqref{eq:Etau0} and $\mathcal R=-1$ at
+$\tau_0$:
+\[
+\Dq\bigl(\mathcal R(X)\bigr)(\tau_0)=-\bigl(E(\tau_0)-mE(\tau_*)\bigr)=2mE(\tau_*)+\frac1{\pi i\tau_0}.
+\]
+By the chain rule the left side equals
+$\mathcal R'(t_0)\,\Dq X(\tau_0)=(2\lambda_m/t_0)(-mt_0ab)=-2m\lambda_mab$.
+Substituting $E(\tau_*)=t_0aZ'(t_0)$ and dividing by $-2ma$ gives
+\[
+\lambda_mb+t_0Z'(t_0)=-\frac{1}{2m\pi i\tau_0\,a}.
+\]
+The left side is $(\theta+\lambda_m)Z(t_0)$. Since $\pi i\tau_0=-\pi/\sqrt{26m}$,
+the right side is $\sqrt{26m}/(2m\pi a)=\sqrt{26/m}/(2\pi a)$, which
+is~\eqref{eq:general}. Inserting $g(1/9)=5408/6561=(52\sqrt2/81)^2$ and
+$g(1/16)=65/64$ gives~\eqref{eq:thetaZ}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+By Lemma~\ref{lem:H}, $H=\bigl(tG+(1+t)r\,\theta G\bigr)/(2V)$, and by
+Lemma~\ref{lem:GHCT}, $G=rZ$ and $\theta G=2tZ+r\,\theta Z$. Substituting
+$t=1/9$ and $t=1/16$ and simplifying the rational coefficients gives
+\[
+(7H+G)\Bigl(\frac19\Bigr)=\frac{605}{117}\Bigl(\theta+\frac12\Bigr)Z\Bigl(\frac19\Bigr),\qquad
+(1365H+181G)\Bigl(\frac1{16}\Bigr)=\frac{6885}{8}\Bigl(\theta+\frac25\Bigr)Z\Bigl(\frac1{16}\Bigr).
+\]
+At $t=1/9$ we have $t/(1+2t)=1/11$, and at $t=1/16$ we have
+$t/(1+2t)=1/18$. So by~\eqref{eq:GH} and Lemma~\ref{lem:conv}, the left
+sides are exactly the series in~\eqref{eq:main1} and~\eqref{eq:main2}. By
+Lemma~\ref{lem:deriv} the right sides are
+\[
+\frac{605}{117}\cdot\frac{81}{8\sqrt{39}\,\pi}=\frac{5445}{104\sqrt{39}\,\pi},
+\qquad
+\frac{6885}{8}\cdot\frac{8}{5\sqrt2\,\pi}=\frac{1377}{\sqrt2\,\pi}.
+\]
+This completes the proof. \qed
+
+\appendix
+
+\section{The modular polynomials}\label{app:polys}
+For integers $0\le i\le j$ let $m_{ij}(x,y)=x^iy^j+x^jy^i$ if $i<j$ and
+$m_{ii}(x,y)=x^iy^i$. For $m\in\{3,5\}$ and $d=m+1$ put
+$f_m(x,y)=\sum_{0\le i\le j\le d}c^{(m)}_{ij}m_{ij}(x,y)$. The
+coefficients are given by the upper-triangular arrays (row $i$, column $j$)
+\[
+\bigl(c^{(3)}_{ij}\bigr)=
+\begin{pmatrix}
+0&0&0&0&1\\
+&-1&0&12&12\\
+&&30&84&54\\
+&&&164&108\\
+&&&&81
+\end{pmatrix},
+\qquad
+\bigl(c^{(5)}_{ij}\bigr)=
+\begin{pmatrix}
+0&0&0&0&0&0&1\\
+&-1&0&20&20&-30&-20\\
+&&130&580&795&420&150\\
+&&&1255&-20&-1280&-500\\
+&&&&-2320&-820&625\\
+&&&&&1054&0\\
+&&&&&&0
+\end{pmatrix}.
+\]
+For example, $f_3(x,y)=x^4+y^4-xy+12(xy^3+x^3y)+\cdots+81x^4y^4$.
+
+\section{Exact verification}\label{app:verify}
+All finite computations in this paper are carried out by a set of Python
+scripts that use only the standard library (exact integers and fractions,
+plus the \texttt{decimal} module for the optional numerical checks). The
+scripts are available at
+\begin{center}
+\url{https://github.com/ramanujamath/sun-level26-ramanujan-series}
+\end{center}
+and the command \texttt{python3 verification/run\_all.py} runs all of them
+in about fifteen seconds. They check the following.
+
+\begin{enumerate}
+\item \emph{Certificates \eqref{eq:cert0} and \eqref{eq:cert1}.} The script
+builds $D$, $g$, $h$, $M$ from~\eqref{eq:defs}, \eqref{eq:gh}
+and~\eqref{eq:M}. It forms $N_0$ through the recursion for $P_j$ and forms
+$N_1$ by its polynomial formula. It then expands both sides of each
+certificate identity as a dictionary of monomials $u^iv^jt^k$ and confirms
+that the difference is zero. No numerical sampling is involved. As a control,
+changing any single coefficient of $a_0$ makes the check fail.
+\item \emph{Modular equations.} Modulo $q^{301}$ only the factors with
+$n\le300$ in~\eqref{eq:wX} matter, so $w$ and $X=w/(1-w)^2$ are computed in
+exact integer arithmetic. The script substitutes $X(q)$ and $X(q^m)$
+into $f_m$ and confirms~\eqref{eq:O301}, the factorisations~\eqref{eq:diag3}
+and~\eqref{eq:diag5}, the table of $\lambda_m$, the values of $g$, and the
+rational simplifications in the proof of Theorem~\ref{thm:main}.
+\item \emph{Independent consistency checks} (not needed for the proof). The
+coefficients of $Z$ obtained from the recurrence~\eqref{eq:rec} agree with
+the constant term $\CT_{u,v}D^{-1/2}$ expanded directly, and with
+$G/(1+2t)$ computed from Sun's polynomials~\eqref{eq:Sn}.
+Identity~\eqref{eq:HG} holds to order $t^{40}$. The eta quotient $\Phi$
+equals $Z(X)$ to order $q^{60}$, and $(\Dq X)^2=X^2g(X)\Phi^2$ to the same
+order.
+\item \emph{Numerical checks} (not needed for the proof). The two series of
+Theorem~\ref{thm:main} are summed directly and agree with the stated
+constants to $55$ digits. The values $X(i\sqrt{m/26})$, $\Phi(i\sqrt{m/26})$
+and~\eqref{eq:thetaZ} are confirmed to the same precision, and the
+Atkin--Lehner invariance of $X$ is confirmed at random points of $\HH$.
+\end{enumerate}
+
+\section{Certificate coefficients}\label{app:data}
+Each row $(i,j,k,[d_0,\dots,d_\ell])$ below stands for the term
+$u^iv^jt^k\sum_{r=0}^{\ell}d_rt^r$. The polynomial $a_0$ is the sum of the
+terms in \texttt{ODE\_DATA}, and $a_1$ is the sum of the terms in
+\texttt{TRANSVERSE\_DATA}. All Laurent coefficients not listed are zero. The
+lists are valid Python and are reproduced verbatim in the file
+\texttt{verification/data/certificates.py} of the repository.
+
+{\scriptsize
+\verbatiminput{certificate_data.txt}
+}
+
+\section*{Declarations}
+\noindent\textbf{Funding.} This research received no external funding.
+
+\noindent\textbf{Conflict of interest.} The author declares no conflict of interest.
+
+\noindent\textbf{Data and code availability.} The certificates and modular
+polynomials are included in Appendices~\ref{app:polys} and~\ref{app:data}.
+The verification code is available at
+\url{https://github.com/ramanujamath/sun-level26-ramanujan-series}.
+
+\noindent\textbf{Use of generative AI.} ChatGPT (OpenAI) and Claude
+(Anthropic) were used to assist with mathematical development, computational
+checks, and manuscript preparation. The author checked all results and takes
+full responsibility for them and for the final text.
+
+\begin{thebibliography}{9}
+\bibitem{CCY}
+J.~M.~Campbell, S.~Cooper and D.~Ye,
+\emph{Quadratic irrational analogues of Ramanujan's series for $1/\pi$},
+preprint, arXiv:2602.09352 (2026).
+
+\bibitem{Sun}
+Z.-W.~Sun,
+\emph{A family of polynomials and related congruences and series},
+Front. Comb. Number Theory \textbf{2} (2026), 1--22,
+\href{https://doi.org/10.3934/fcnt.2026009}{doi:10.3934/fcnt.2026009};
+arXiv:2505.02767.
+\end{thebibliography}
+
+\end{document}

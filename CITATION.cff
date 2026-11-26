@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Two Ramanujan-type series of Sun and a level-26 generating function"
+authors:
+  - family-names: Jha
+    given-names: Sumit Kumar
+    email: sumitkumarjha75@gmail.com
+    address: "Greater Noida"
+    country: IN
+date-released: 2026-11-26
+repository-code: "https://github.com/ramanujamath/sun-level26-ramanujan-series"
+keywords:
+  - Ramanujan-type series
+  - binomial sums
+  - constant terms
+  - modular forms
+  - algebraic certificates
